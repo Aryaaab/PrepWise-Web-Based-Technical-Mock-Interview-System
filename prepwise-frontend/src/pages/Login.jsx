@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FiMail, FiLock, FiArrowRight, FiEye, FiEyeOff, FiAlertCircle } from 'react-icons/fi';
+import { API_BASE } from '../config';
 
 function Login() {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ function Login() {
     if (!validateForm()) return;
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', formData);
+      const res = await axios.post(`${API_BASE}/api/auth/login`, formData);
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('userName', res.data.name);
       localStorage.setItem('userId', res.data._id);

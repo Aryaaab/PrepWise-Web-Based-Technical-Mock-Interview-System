@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FiMic, FiMicOff, FiType, FiClock, FiHash, FiChevronRight, FiSend, FiTrash2 } from 'react-icons/fi';
 import Layout from '../components/Layout';
+import { API_BASE } from '../config';
 
 function Interview() {
   const { subject } = useParams();
@@ -42,7 +43,7 @@ function Interview() {
 
   const fetchQuestions = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/interview/questions/${subject}`, {
+      const res = await axios.get(`${API_BASE}/api/interview/questions/${subject}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setQuestions(res.data);
@@ -101,7 +102,7 @@ function Interview() {
   const submitAll = async (allAnswers) => {
     setSubmitting(true);
     try {
-      const res = await axios.post('http://localhost:5000/api/interview/evaluate',
+      const res = await axios.post(`${API_BASE}/api/interview/evaluate`,
         { subject, answers: allAnswers },
         { headers: { Authorization: `Bearer ${token}` } }
       );

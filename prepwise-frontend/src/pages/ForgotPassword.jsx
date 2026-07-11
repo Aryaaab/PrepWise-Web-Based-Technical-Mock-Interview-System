@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { FiMail, FiArrowLeft, FiCheckCircle } from 'react-icons/fi';
+import { API_BASE } from '../config';
 
 function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -14,7 +15,7 @@ function ForgotPassword() {
     setError('');
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/auth/forgot-password', { email });
+      await axios.post(`${API_BASE}/api/auth/forgot-password`, { email });
       setSent(true);
     } catch (err) {
       setError('Something went wrong. Please try again.');

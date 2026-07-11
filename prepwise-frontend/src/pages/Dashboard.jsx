@@ -4,6 +4,7 @@ import axios from 'axios';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 import { FiMic, FiBook, FiClock, FiTrendingUp, FiArrowRight, FiAward, FiTarget, FiZap, FiBarChart2 } from 'react-icons/fi';
 import Layout from '../components/Layout';
+import { API_BASE } from '../config';
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ function Dashboard() {
 
   const fetchHistory = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/interview/history', {
+      const res = await axios.get(`${API_BASE}/api/interview/history`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setHistory(res.data);

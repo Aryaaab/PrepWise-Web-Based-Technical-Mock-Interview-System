@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FiUser, FiMail, FiLock, FiArrowRight, FiEye, FiEyeOff, FiAlertCircle, FiCheck } from 'react-icons/fi';
+import { API_BASE } from '../config';
 
 function Signup() {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ function Signup() {
     if (!validateForm()) return;
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/auth/register', formData);
+      await axios.post(`${API_BASE}/api/auth/register`, formData);
       navigate('/login');
     } catch (err) {
       setErrors({ general: err.response?.data?.message || 'Registration failed. Please try again.' });

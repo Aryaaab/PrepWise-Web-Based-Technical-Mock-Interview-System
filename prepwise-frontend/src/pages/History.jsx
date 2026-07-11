@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FiClock, FiFilter, FiTrendingUp, FiBarChart2 } from 'react-icons/fi';
 import Layout from '../components/Layout';
+import { API_BASE } from '../config';
 
 function History() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ function History() {
 
   const fetchHistory = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/interview/history', {
+      const res = await axios.get(`${API_BASE}/api/interview/history`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setHistory(res.data);
